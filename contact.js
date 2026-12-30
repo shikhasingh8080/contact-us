@@ -1,19 +1,3 @@
-None selected 
-
-Skip to content
-Using Gmail with screen readers
-1 of 119
-(no subject)
-Inbox
-
-Shikha Singh
-10:13 AM (0 minutes ago)
-to me
-
-js code
-
-
-
 /* Initialize EmailJS */
 
 emailjs.init({
