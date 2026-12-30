@@ -1,3 +1,18 @@
+None selected 
+
+Skip to content
+Using Gmail with screen readers
+1 of 119
+(no subject)
+Inbox
+
+Shikha Singh
+10:13 AM (0 minutes ago)
+to me
+
+js code
+
+
 
 /* Initialize EmailJS */
 
@@ -32,7 +47,7 @@ contactForm.addEventListener("submit", function(event) {
 
     emailjs.sendForm(
         "service_c9wjset",
-        "template_avfiky2",
+        "template_c5bd0dh",
         contactForm
     )
 
@@ -67,3 +82,4 @@ contactForm.addEventListener("submit", function(event) {
     });
 
 });
+
