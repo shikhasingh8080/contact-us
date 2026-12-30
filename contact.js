@@ -1,3 +1,4 @@
+
 /* Initialize EmailJS */
 
 emailjs.init({
@@ -8,10 +9,15 @@ emailjs.init({
 /* Select Form Elements */
 
 const contactForm = document.getElementById("contactForm");
-
 const submitBtn = document.getElementById("submitBtn");
-
 const status = document.getElementById("status");
+
+
+/* Check Form Elements */
+
+if (!contactForm || !submitBtn || !status) {
+    console.error("Contact form elements not found!");
+}
 
 
 /* Form Submit Event */
@@ -27,19 +33,30 @@ contactForm.addEventListener("submit", function(event) {
     submitBtn.textContent = "Sending...";
 
 
+    /* Collect Form Data */
+
+    const templateParams = {
+        from_name: document.getElementById("name").value.trim(),
+        from_email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        subject: document.getElementById("subject").value.trim(),
+        message: document.getElementById("message").value.trim()
+    };
+
+
     /* Send Email */
 
-    emailjs.sendForm(
+    emailjs.send(
         "service_c9wjset",
         "template_c5bd0dh",
-        contactForm
+        templateParams
     )
 
     .then(function(response) {
 
-        status.textContent =
-            "Your message has been sent successfully!";
+        console.log("Email sent:", response);
 
+        status.textContent = "Your message has been sent successfully!";
         status.style.color = "green";
 
         contactForm.reset();
@@ -50,9 +67,7 @@ contactForm.addEventListener("submit", function(event) {
 
         console.error("Email error:", error);
 
-        status.textContent =
-            "Something went wrong. Please try again.";
-
+        status.textContent = "Something went wrong. Please try again.";
         status.style.color = "red";
 
     })
@@ -60,10 +75,8 @@ contactForm.addEventListener("submit", function(event) {
     .finally(function() {
 
         submitBtn.disabled = false;
-
         submitBtn.textContent = "Send Message";
 
     });
 
 });
-
