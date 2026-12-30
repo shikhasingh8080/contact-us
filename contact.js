@@ -51,8 +51,7 @@ contactForm.addEventListener("submit", function(event) {
     /* Send Email */
 
     emailjs.send(
-        "service_c9wjset",
-        "template_avfiky2",
+        "template_c5bd0dh",
         templateParams
     )
 
