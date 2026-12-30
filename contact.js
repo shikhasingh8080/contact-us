@@ -9,9 +9,7 @@ emailjs.init({
 /* Select Form Elements */
 
 const contactForm = document.getElementById("contactForm");
-
 const submitBtn = document.getElementById("submitBtn");
-
 const status = document.getElementById("status");
 
 
@@ -28,15 +26,39 @@ contactForm.addEventListener("submit", function(event) {
     submitBtn.textContent = "Sending...";
 
 
+    /* Collect Form Data */
+
+    const templateParams = {
+
+        from_name: document.getElementById("name").value.trim(),
+
+        from_email: document.getElementById("email").value.trim(),
+
+        phone: document.getElementById("phone").value.trim(),
+
+        subject: document.getElementById("subject").value.trim(),
+
+        message: document.getElementById("message").value.trim()
+
+    };
+
+
+    /* Debug: Check Form Data */
+
+    console.log("Form Data:", templateParams);
+
+
     /* Send Email */
 
-    emailjs.sendForm(
+    emailjs.send(
         "service_c9wjset",
         "template_avfiky2",
-        contactForm
+        templateParams
     )
 
     .then(function(response) {
+
+        console.log("Email sent successfully:", response);
 
         status.textContent =
             "Your message has been sent successfully!";
